@@ -1,0 +1,2 @@
+# embervale
+Godot MMORPG prototype
