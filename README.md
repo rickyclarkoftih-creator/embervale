@@ -10,6 +10,12 @@ Built 2026-12-29 for Richard. This is a scaffold to grow, not a game yet:
 everything is procedural placeholder geometry so it runs with zero external
 assets.
 
+**Direction:** Threnvale is now a single-player story-driven fantasy RPG.
+The MMO and server plans (Nakama/Docker stub, AI-player client) are parked
+and out of scope. New work is the consequence engine: an append-only event
+journal with derived views, snapshots, and save migrations, built on top of
+the current JSON save.
+
 ## What's in v1
 
 | System | State |
@@ -71,10 +77,10 @@ ARCHITECTURE.md          How it fits together + roadmap
 
 ## Honest status
 
-- **Not run in Godot yet.** The build machine had no Godot binary, so scripts
-  were validated statically only (`tools/validate.py`: file presence,
-  delimiter balance, quest-chain sanity, compose YAML shape). First real
-  test is opening it on the desktop — expect possible small fix-ups.
+- **Run in Godot 4.8.** Opened and playtested 2027-01-01: full quest chain
+  completed, zero errors. A portable Godot 4.8 Linux binary is included in
+  `tools/godot/` for headless runs (`--headless --script`); it needs no
+  install and no GPU.
 - Placeholder everything: capsule people, sphere boars, flat ground.
   Terrain3D (real sculpted zone) and Effekseer (spell effects) are the
   planned upgrades; see `docs/TERRAIN3D_EFFEKSEER.md`.
