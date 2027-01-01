@@ -1,9 +1,9 @@
-# Embervale Prototype v1
+# Threnvale Prototype v1
 
 An original WoW-*like* MMO scaffold in Godot 4: one zone, third-person
 combat, a 5-quest chain, loot/XP/levels, local chat, wandering NPCs, and a
 Nakama server stub. **No Blizzard/WoW assets, names, text, or IP** — every
-name, mob, and quest here is original ("Embervale", Elder Mira, Thornback
+name, mob, and quest here is original ("Threnvale", Elder Mira, Thornback
 Boars, Duskfang Wolves, Old Bristle).
 
 Built 2026-12-29 for Richard. This is a scaffold to grow, not a game yet:
@@ -24,8 +24,8 @@ assets.
 | Loot/XP/level | Gold + item drops, XP bar, level-ups heal and raise max HP |
 | Chat | Local chat box (Enter), combat/loot/quest log, canned villager replies |
 | NPCs | 3 villagers wander via `NavigationAgent3D` (Recast, built into Godot) over a placeholder navmesh |
-| Save | JSON at `user://embervale_save.json`; F5 save, F9 load, autosave on quest turn-in/level-up |
-| Server | Nakama + Postgres docker-compose stub with a Lua RPC (`embervale_hello`); client is offline in v1 |
+| Save | JSON at `user://threnvale_save.json`; F5 save, F9 load, autosave on quest turn-in/level-up |
+| Server | Nakama + Postgres docker-compose stub with a Lua RPC (`threnvale_hello`); client is offline in v1 |
 
 ## Controls
 
@@ -40,7 +40,7 @@ assets.
    https://godotengine.org/download/windows/
 2. Copy this `wow-prototype/` folder to the desktop PC.
 3. Open Godot → **Import** → select `project.godot` in this folder.
-4. Press **F5 / Play**. You spawn in Embervale village facing Elder Mira.
+4. Press **F5 / Play**. You spawn in Threnvale village facing Elder Mira.
 5. Walk to Mira, press **F**, follow the quest tracker (top-right).
 
 No addons are required for v1. Jolt Physics and Recast Navigation are

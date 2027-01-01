@@ -1,4 +1,4 @@
-class_name EmbervaleNpc
+class_name ThrenvaleNpc
 extends CharacterBody3D
 
 # Friendly NPC. Quest givers stand still; villagers wander using

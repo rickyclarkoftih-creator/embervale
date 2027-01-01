@@ -6,7 +6,7 @@ signal leveled_up(new_level: int)
 signal quest_completed(quest: Dictionary)
 signal quest_progressed(quest: Dictionary, progress: int)
 
-const SAVE_PATH := "user://embervale_save.json"
+const SAVE_PATH := "user://threnvale_save.json"
 const XP_PER_LEVEL_BASE := 100
 
 var level: int = 1
@@ -112,7 +112,7 @@ func from_dict(data: Dictionary) -> void:
 func save_game() -> bool:
 	var file := FileAccess.open(SAVE_PATH, FileAccess.WRITE)
 	if file == null:
-		push_warning("Embervale: could not open save file for writing")
+		push_warning("Threnvale: could not open save file for writing")
 		return false
 	file.store_string(JSON.stringify(to_dict(), "\t"))
 	file.close()

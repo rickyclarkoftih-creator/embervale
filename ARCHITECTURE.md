@@ -1,4 +1,4 @@
-# Embervale architecture & roadmap
+# Threnvale architecture & roadmap
 
 ## Why this stack
 
@@ -38,7 +38,7 @@ Everything gameplay-authoritative currently lives in the client
 ## Roadmap, in order
 
 1. **Run v1 on desktop, fix what breaks.** Tune speeds/damage by feel.
-2. **Terrain3D zone.** Replace flat plane with sculpted Embervale (village
+2. **Terrain3D zone.** Replace flat plane with sculpted Threnvale (village
    flat, meadow, treeline, standing stones on a rise); rebake navmesh from
    terrain; keep placeholder props. See `docs/TERRAIN3D_EFFEKSEER.md`.
 3. **Effekseer effects.** Ember Strike / Heavy Blow / Mend / level-up
@@ -47,11 +47,11 @@ Everything gameplay-authoritative currently lives in the client
    already used for the Beans cat bot), simple idle/run/attack animations.
    No ripped or lookalike WoW assets.
 5. **Nakama client hookup.** Add official Nakama Godot client addon,
-   device/email auth, call `embervale_hello` RPC, move chat to a Nakama
+   device/email auth, call `threnvale_hello` RPC, move chat to a Nakama
    channel. Character state still local at this step.
 6. **Server authority.** Nakama match handler owns mob state, combat rolls,
    quest progress, loot; client sends inputs/intents only. Storage API
-   replaces `embervale_save.json`. This is the real MMO step — biggest chunk.
+   replaces `threnvale_save.json`. This is the real MMO step — biggest chunk.
 7. **Vyxa AI player.** A headless/second client driven by Vyxa's brain
    (Gemini/local model) that logs in as a normal character, follows Richard,
    fights, chats. Only sane after step 6.

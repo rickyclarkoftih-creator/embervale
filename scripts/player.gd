@@ -1,4 +1,4 @@
-class_name EmbervalePlayer
+class_name ThrenvalePlayer
 extends CharacterBody3D
 
 signal health_changed(current: float, maximum: float)

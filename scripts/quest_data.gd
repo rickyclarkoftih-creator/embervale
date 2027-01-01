@@ -1,7 +1,7 @@
 class_name QuestData
 extends RefCounted
 
-# Original quest chain for Embervale. No WoW names, text, or assets.
+# Original quest chain for Threnvale. No WoW names, text, or assets.
 # type: "kill" counts mob_kind kills; "collect" counts pickup_kind pickups.
 const QUESTS: Array = [
 	{
@@ -52,7 +52,7 @@ const QUESTS: Array = [
 		"id": "q5_old_bristle",
 		"title": "Old Bristle",
 		"giver": "Elder Mira",
-		"text": "Old Bristle, the huge thornback, leads the herd. Defeat him and Embervale breathes again.",
+		"text": "Old Bristle, the huge thornback, leads the herd. Defeat him and Threnvale breathes again.",
 		"type": "kill",
 		"target_kind": "old_bristle",
 		"needed": 1,

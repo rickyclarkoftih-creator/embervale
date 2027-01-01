@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Static validation for the Embervale scaffold (no Godot binary needed).
+"""Static validation for the Threnvale scaffold (no Godot binary needed).
 
 Checks: required files exist, GDScript delimiter balance and tab
 indentation, quest chain shape, referenced scripts exist, compose file
@@ -20,7 +20,7 @@ REQUIRED = [
     "scripts/main.gd", "scripts/player.gd", "scripts/mob.gd",
     "scripts/npc.gd", "scripts/game_state.gd", "scripts/quest_data.gd",
     "server/docker-compose.yml", "server/README.md",
-    "server/modules/embervale.lua",
+    "server/modules/threnvale.lua",
     "docs/TERRAIN3D_EFFEKSEER.md",
 ]
 for rel in REQUIRED:
@@ -64,7 +64,7 @@ main = (ROOT / "scripts/main.gd").read_text()
 for rel in re.findall(r'preload\("res://([^"]+)"\)', main):
     if not (ROOT / rel).is_file():
         errors.append(f"main.gd preloads missing file: {rel}")
-for cls in ["GameState", "QuestData", "EmbervalePlayer", "EmbervaleMob", "EmbervaleNpc"]:
+for cls in ["GameState", "QuestData", "ThrenvalePlayer", "ThrenvaleMob", "ThrenvaleNpc"]:
     found = any(f"class_name {cls}" in p.read_text()
                 for p in (ROOT / "scripts").glob("*.gd"))
     if not found:

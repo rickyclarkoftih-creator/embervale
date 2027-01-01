@@ -1,8 +1,8 @@
-class_name EmbervaleMob
+class_name ThrenvaleMob
 extends CharacterBody3D
 
-signal died(mob: EmbervaleMob)
-signal damaged(mob: EmbervaleMob, amount: float)
+signal died(mob: ThrenvaleMob)
+signal damaged(mob: ThrenvaleMob, amount: float)
 
 const GRAVITY := 18.0
 

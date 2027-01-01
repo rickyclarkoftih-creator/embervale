@@ -1,6 +1,6 @@
 extends Node3D
 
-# Embervale Prototype v1 - one original zone, built procedurally so the
+# Threnvale Prototype v1 - one original zone, built procedurally so the
 # scaffold runs without editor-authored scenes or external assets.
 # Terrain3D / Effekseer replace the placeholder ground/particles later
 # (see docs/TERRAIN3D_EFFEKSEER.md). No WoW assets or IP anywhere.
@@ -14,12 +14,12 @@ const AUTO_ATTACK_RANGE := 3.8
 const AUTO_ATTACK_INTERVAL := 1.6
 
 var state: GameState
-var player: EmbervalePlayer
-var quest_giver: EmbervaleNpc
+var player: ThrenvalePlayer
+var quest_giver: ThrenvaleNpc
 var mobs: Array = []
 var npcs: Array = []
 var pickups: Array = [] ## {node: Node3D, kind: String, label: String, taken: bool}
-var target_mob: EmbervaleMob = null
+var target_mob: ThrenvaleMob = null
 
 var _auto_attack_timer: float = 0.0
 var _cooldowns: Dictionary = {1: 0.0, 2: 0.0, 3: 0.0}
@@ -61,7 +61,7 @@ func _ready() -> void:
 	if state.load_game():
 		_log_chat("[Game] Save loaded. Level %d, %d gold." % [state.level, state.gold])
 	else:
-		_log_chat("[Game] Welcome to Embervale. Talk to Elder Mira (gold !) - press F beside her.")
+		_log_chat("[Game] Welcome to Threnvale. Talk to Elder Mira (gold !) - press F beside her.")
 	player.set_level(state.level)
 	_refresh_hud()
 	_update_quest_marker()
@@ -101,7 +101,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			KEY_F5:
 				if state.save_game():
 					_show_center("Game saved")
-					_log_chat("[Game] Saved to user://embervale_save.json")
+					_log_chat("[Game] Saved to user://threnvale_save.json")
 			KEY_F9:
 				if state.load_game():
 					player.set_level(state.level)
@@ -283,7 +283,7 @@ func _spawn_npcs() -> void:
 		["Old Fenwick", Color(0.45, 0.45, 0.6), Vector3(-3.0, 0.5, 2.0)],
 	]
 	for entry in villagers:
-		var npc: EmbervaleNpc = NpcScript.new()
+		var npc: ThrenvaleNpc = NpcScript.new()
 		npc.setup(String(entry[0]), "villager", entry[1])
 		npc.position = entry[2]
 		add_child(npc)
@@ -318,7 +318,7 @@ func _spawn_mobs() -> void:
 	spawns.append([boss, Vector3(-34, 0.5, -14)])
 
 	for entry in spawns:
-		var mob: EmbervaleMob = MobScript.new()
+		var mob: ThrenvaleMob = MobScript.new()
 		mob.setup(entry[0])
 		mob.position = entry[1]
 		add_child(mob)
@@ -476,7 +476,7 @@ func _use_ability(slot: int) -> void:
 			_log_chat("[Combat] Mend restores %d health." % int(round(amount)))
 			_spawn_hit_flash(player.global_position + Vector3(0.0, 1.4, 0.0))
 
-func _on_mob_died(mob: EmbervaleMob) -> void:
+func _on_mob_died(mob: ThrenvaleMob) -> void:
 	var gold := randi_range(mob.gold_min, mob.gold_max)
 	state.add_gold(gold)
 	state.add_item(mob.loot_item)
@@ -490,7 +490,7 @@ func _on_mob_died(mob: EmbervaleMob) -> void:
 
 func _on_player_died() -> void:
 	_show_center("You died - respawning in the village")
-	_log_chat("[Game] You died. Respawning at Embervale village, no penalty in v1.")
+	_log_chat("[Game] You died. Respawning at Threnvale village, no penalty in v1.")
 	await get_tree().create_timer(2.0).timeout
 	player.global_position = Vector3(0.0, 1.0, 10.0)
 	player.velocity = Vector3.ZERO
@@ -541,7 +541,7 @@ func _talk_to_quest_giver() -> void:
 		return
 	var next_quest := state.current_quest()
 	if next_quest.is_empty():
-		_log_chat("[Elder Mira] Embervale is safe thanks to you. (Quest chain finished - v1 content complete.)")
+		_log_chat("[Elder Mira] Threnvale is safe thanks to you. (Quest chain finished - v1 content complete.)")
 		return
 	state.accept_quest()
 	_log_chat("[Quest] Accepted: %s - %s" % [String(next_quest.get("title", "")), String(next_quest.get("text", ""))])
@@ -732,7 +732,7 @@ func _refresh_hud() -> void:
 			String(quest.get("title", "")), String(quest.get("text", "")),
 			state.quest_progress, int(quest.get("needed", 1)), suffix]
 	elif state.current_quest().is_empty():
-		_quest_label.text = "QUESTS: Chain complete. Embervale is safe."
+		_quest_label.text = "QUESTS: Chain complete. Threnvale is safe."
 	else:
 		_quest_label.text = "QUEST: Talk to Elder Mira in the village (gold !, press F)."
 
