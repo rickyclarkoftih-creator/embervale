@@ -399,11 +399,15 @@ func _update_auto_attack() -> void:
 	_deal_damage_to_target(damage, "Auto-attack")
 
 func _deal_damage_to_target(damage: float, source: String) -> void:
-	if target_mob == null:
+	if target_mob == null or not is_instance_valid(target_mob):
 		return
+	# Capture before damage: a killing blow frees the mob, so reading
+	# display_name/global_position afterwards would touch a Nil object.
+	var mob_name: String = target_mob.display_name
+	var mob_pos: Vector3 = target_mob.global_position
 	target_mob.take_damage(damage, player)
-	_log_chat("[Combat] %s hits %s for %d." % [source, target_mob.display_name, int(round(damage))])
-	_spawn_hit_flash(target_mob.global_position + Vector3(0.0, 1.2, 0.0))
+	_log_chat("[Combat] %s hits %s for %d." % [source, mob_name, int(round(damage))])
+	_spawn_hit_flash(mob_pos + Vector3(0.0, 1.2, 0.0))
 
 func _spawn_hit_flash(pos: Vector3) -> void:
 	# Placeholder particle burst; Effekseer effects replace this later.
