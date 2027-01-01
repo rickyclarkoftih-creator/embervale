@@ -112,4 +112,4 @@ if errors:
     print(f"\nFAILED: {len(errors)} error(s), {len(warnings)} warning(s)")
     sys.exit(1)
 print(f"OK: all static checks passed ({len(warnings)} warning(s))")
-print("NOTE: Godot binary was not available; open in Godot 4.3+ for the real test.")
+print("NOTE: Godot binary was not available; open in Godot 4.8 for the real test.")

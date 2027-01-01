@@ -36,7 +36,7 @@ assets.
 
 ## Run it (desktop)
 
-1. Install Godot **4.3 or newer** (standard build is fine):
+1. Install Godot **4.8** (standard build is fine):
    https://godotengine.org/download/windows/
 2. Copy this `wow-prototype/` folder to the desktop PC.
 3. Open Godot → **Import** → select `project.godot` in this folder.
